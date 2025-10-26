@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Express Color Changer</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: sans-serif;
+      transition: background-color 0.5s;
+    }
+    button {
+      margin-top: 50px;
+      font-size: 1.5rem;
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Color Changer</h1>
+  <button id="change-color-btn">Change Color</button>
+
+  <script>
+    const btn = document.getElementById('change-color-btn');
+
+    async function fetchColor() {
+      const response = await fetch('/color');
+      const data = await response.json();
+      document.body.style.backgroundColor = data.color;
+    }
+
+    // Poll color from server every 2 seconds
+    setInterval(fetchColor, 2000);
+    fetchColor();
+
+    // Change color on button click by calling server endpoint
+    btn.addEventListener('click', async () => {
+      const response = await fetch('/color/next', { method: 'POST' });
+      const data = await response.json();
+      document.body.style.backgroundColor = data.color;
+    });
+  </script>
+</body>
+</html>
